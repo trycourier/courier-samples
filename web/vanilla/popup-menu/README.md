@@ -21,37 +21,26 @@ There are two main ways to run the app:
 
 ### Option 2: Command Line
 
-From this directory:
+You need Node.js. The page reads a user ID and a JWT, which `launch-sample.js` injects when it serves the page (a plain static server cannot do this).
 
-1. Create a `.env` file or set environment variables:
+1. Generate a JWT for your user. Your backend should call Courier's [issue-token endpoint](https://www.courier.com/docs/api-reference/authentication/create-a-jwt); for a quick test, fill in `COURIER_API_KEY` and `COURIER_GENERATE_JWT_USER_ID` in `server/.env` and run the cURL sample from the project root:
+   ```bash
+   bash server/curl/generate-jwt.sh
+   ```
+   Copy the `token` value from the response.
+
+2. Create a `.env` file in this directory:
    ```
    COURIER_USER_ID=your_user_id
    COURIER_JWT=your_jwt_token
    ```
+   Use the same user ID you generated the JWT for.
 
-2. Serve the HTML file using a local server. You can use any of these options:
-
-   **Option 1: Using Python**
+3. From this directory, start the server:
    ```bash
-   python3 -m http.server 8000
+   node ../launch-sample.js
    ```
-   Then open http://localhost:8000 in your browser
-
-   **Option 2: Using Node.js (npx)**
-   ```bash
-   npx serve .
-   ```
-
-   **Option 3: Using VS Code**
-   - Install the "Live Server" extension
-   - Right-click on `index.html` and select "Open with Live Server"
-
-3. Set the environment variables in your browser console before loading:
-   ```javascript
-   window.COURIER_USER_ID = 'your_user_id';
-   window.COURIER_JWT = 'your_jwt_token';
-   ```
-   Then refresh the page.
+   It serves the page at http://localhost:8000 (or the next free port) and opens it in your browser. Add `--no-open` to skip opening the browser.
 
 ## Documentation
 

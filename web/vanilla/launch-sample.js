@@ -6,8 +6,19 @@ const fs = require('fs');
 const path = require('path');
 const { execSync } = require('child_process');
 
-const BASE_PORT = 8000;
-const SAMPLE_DIR = process.argv[2] || process.cwd();
+// Usage: node launch-sample.js [sample-dir] [--no-open]
+//   sample-dir defaults to the current directory, so from a sample folder
+//   (e.g. web/vanilla/inbox) you can run: node ../launch-sample.js
+//   --no-open (or NO_OPEN=1) skips opening a browser window.
+const args = process.argv.slice(2);
+const NO_OPEN = args.includes('--no-open') || !!process.env.NO_OPEN;
+const BASE_PORT = Number(process.env.PORT) || 8000;
+const SAMPLE_DIR = path.resolve(args.find((a) => !a.startsWith('--')) || process.cwd());
+
+if (!fs.existsSync(path.join(SAMPLE_DIR, 'index.html'))) {
+  console.error(`No index.html in ${SAMPLE_DIR}. Pass a sample folder, e.g. node launch-sample.js inbox`);
+  process.exit(1);
+}
 
 // Read .env file if it exists
 function loadEnv() {
@@ -35,10 +46,11 @@ const userId = env.COURIER_USER_ID || env.VITE_COURIER_USER_ID || '';
 const jwt = env.COURIER_JWT || env.VITE_COURIER_JWT || '';
 
 const server = http.createServer((req, res) => {
-  let filePath = path.join(SAMPLE_DIR, req.url === '/' ? 'index.html' : req.url);
+  const urlPath = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
+  let filePath = path.join(SAMPLE_DIR, urlPath === '/' ? 'index.html' : urlPath);
   
   // Security: ensure file is within sample directory
-  if (!filePath.startsWith(SAMPLE_DIR)) {
+  if (filePath !== SAMPLE_DIR && !filePath.startsWith(SAMPLE_DIR + path.sep)) {
     res.writeHead(403);
     res.end('Forbidden');
     return;
@@ -126,6 +138,7 @@ findAvailablePort(BASE_PORT, (err, port) => {
     }
     console.log(`\nPress Ctrl+C to stop\n`);
     
+    if (NO_OPEN) return;
     try {
       const platform = process.platform;
       if (platform === 'darwin') {
