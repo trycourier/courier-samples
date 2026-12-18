@@ -36,14 +36,14 @@ This script will verify:
 
 Each language has its own requirements. See the README in each language directory for details:
 
-- **[Ruby](./server/ruby/README.md)** - Ruby 2.6+, Bundler
-- **[Python](./server/python/README.md)** - Python 3.7+, pip
-- **[Node.js](./server/node/README.md)** - Node.js 14.0+, npm
+- **[Ruby](./server/ruby/README.md)** - Ruby 3.2+, Bundler
+- **[Python](./server/python/README.md)** - Python 3.9+, pip
+- **[Node.js](./server/node/README.md)** - Node.js 20+, npm
 - **[Java](./server/java/README.md)** - Java 11+, Maven
 - **[Kotlin](./server/kotlin/README.md)** - Kotlin, Java 11+ (JAVA_HOME must be set)
 - **[C#](./server/csharp/README.md)** - .NET SDK 10.0+
-- **[Go](./server/go/README.md)** - Go 1.18+
-- **[PHP](./server/php/README.md)** - PHP 7.4+, Composer
+- **[Go](./server/go/README.md)** - Go 1.22+
+- **[PHP](./server/php/README.md)** - PHP 8.1+, Composer
 
 ## Environment Variables Setup
 

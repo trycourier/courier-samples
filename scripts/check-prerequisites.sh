@@ -62,8 +62,8 @@ if check_command "ruby" "--version" "Install Ruby: https://www.ruby-lang.org/en/
     RUBY_VERSION=$(ruby --version | cut -d' ' -f2)
     MAJOR=$(echo $RUBY_VERSION | cut -d'.' -f1)
     MINOR=$(echo $RUBY_VERSION | cut -d'.' -f2)
-    if [ "$MAJOR" -lt 2 ] || ([ "$MAJOR" -eq 2 ] && [ "$MINOR" -lt 6 ]); then
-        echo -e "  ${RED}  ⚠ Ruby 2.6+ required, found $RUBY_VERSION${NC}"
+    if [ "$MAJOR" -lt 3 ] || ([ "$MAJOR" -eq 3 ] && [ "$MINOR" -lt 2 ]); then
+        echo -e "  ${RED}  ⚠ Ruby 3.2+ required, found $RUBY_VERSION${NC}"
         ((ERRORS++))
     fi
 fi

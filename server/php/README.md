@@ -32,6 +32,6 @@ PHP examples for interacting with the Courier API.
 
 ## Requirements
 
-- PHP 7.4 or higher
+- PHP 8.1 or higher
 - Composer
 - cURL extension (usually included with PHP)

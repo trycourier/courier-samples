@@ -4,17 +4,17 @@ Go code samples demonstrating how to integrate with Courier's notification platf
 
 ## Prerequisites
 
-- **Go 1.18 or higher** - Required to build and run Go samples
+- **Go 1.22 or higher** - Required to build and run Go samples
 - **Operating System:** Windows, macOS, or Linux
 
 ### Verify Prerequisites
 
-Check if Go 1.18+ is installed:
+Check if Go 1.22+ is installed:
 ```bash
 go version
 ```
 
-If the command is not found or shows a version below 1.18, install Go 1.18 or higher:
+If the command is not found or shows a version below 1.22, install Go 1.22 or higher:
 - **macOS (Homebrew):** `brew install go`
 - **Linux:** Download from [golang.org](https://go.dev/dl/)
 - **Windows:** Download from [golang.org](https://go.dev/dl/)
