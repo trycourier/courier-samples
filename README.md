@@ -47,7 +47,12 @@ Each language has its own requirements. See the README in each language director
 
 ## Environment Variables Setup
 
-Most samples require environment variables to be configured. You have two options:
+Most samples require environment variables to be configured. Where the `.env` file lives depends on the sample:
+
+- **Server samples** (cURL, Node.js, Python, Java, Kotlin, Go, C#, PHP, Ruby) all read one shared file: `server/.env`.
+- **Web samples** each read their own file, e.g. `web/react/inbox/.env` or `web/vanilla/inbox/.env`.
+
+You have two options:
 
 **Option A: Using the interactive script (Recommended)**
 
@@ -55,21 +60,22 @@ The launch configurations will automatically prompt you for required variables u
 
 ```bash
 # From the project root, specify the directory and variables you need
-bash scripts/set-env.sh --dir server/curl api_key generate_jwt_user_id
+bash scripts/set-env.sh --dir server api_key generate_jwt_user_id
 ```
 
 The script will prompt you for each variable interactively. If `.env.example` exists in the target directory, it will be used as a starting point.
 
 **Option B: Copy from .env.example and edit manually**
 
-1. Navigate to the sample directory (e.g., `server/curl/` or `server/python/`)
-2. Copy the example file:
-   ```bash
-   cp .env.example .env
-   ```
-3. Edit `.env` with your actual Courier API credentials and values
+For the server samples, from the project root:
 
-**Note:** The `.env` file is gitignored and should never be committed to version control. Each sample directory may have its own `.env` file, or they may share one (e.g., `server/curl/.env` is shared by both curl and Python scripts).
+```bash
+cp server/.env.example server/.env
+```
+
+Then edit `server/.env` with your actual Courier API credentials and values.
+
+**Note:** `.env` files are gitignored and should never be committed to version control.
 
 ## Sample Applications
 
