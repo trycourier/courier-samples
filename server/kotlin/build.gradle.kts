@@ -39,7 +39,7 @@ dependencies {
     implementation("com.fasterxml.jackson.core:jackson-databind:2.15.2")
     
     // Courier Java SDK
-    implementation("com.courier:courier-java:6.2.0")
+    implementation("com.courier:courier-java:7.4.2")
 }
 
 // Keep Kotlin and Java on the same target so the build works on any modern JDK.
