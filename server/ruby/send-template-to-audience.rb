@@ -6,7 +6,7 @@ Dotenv.load(env_path)
 
 api_key = ENV['COURIER_API_KEY']
 audience_id = ENV['COURIER_SEND_TEMPLATE_TO_AUDIENCE_AUDIENCE_ID']
-template_id = ENV['COURIER_SEND_TEMPLATE_TO_USER_ID_TEMPLATE_ID']
+template_id = ENV['COURIER_SEND_TEMPLATE_TO_AUDIENCE_TEMPLATE_ID']
 
 client = Courier::Client.new(api_key: api_key)
 

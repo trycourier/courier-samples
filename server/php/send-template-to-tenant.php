@@ -8,7 +8,7 @@ $dotenv->safeLoad();
 
 $api_key = $_ENV['COURIER_API_KEY'] ?? '';
 $tenant_id = $_ENV['COURIER_SEND_TEMPLATE_TO_TENANT_TENANT_ID'] ?? '';
-$template_id = $_ENV['COURIER_SEND_TEMPLATE_TO_LIST_TEMPLATE_ID'] ?? '';
+$template_id = $_ENV['COURIER_SEND_TEMPLATE_TO_TENANT_ID_TEMPLATE_ID'] ?? '';
 
 $client = new Client(apiKey: $api_key);
 

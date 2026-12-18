@@ -101,7 +101,7 @@
       "name": "💎 Ruby: Send Template to Audience",
       "type": "node-terminal",
       "request": "launch",
-      "command": "cd ${workspaceFolder} && export PATH=\"/usr/local/opt/ruby@3.2/bin:$PATH\" && bash scripts/check-language-prereqs.sh ruby && bash scripts/set-env.sh \"Ruby: Send Template to Audience\" --dir server api_key send_template_to_audience_audience_id send_template_to_user_id_template_id && cd server/ruby && bundle config set path 'vendor/bundle' && bundle install --quiet && bundle exec ruby send-template-to-audience.rb"
+      "command": "cd ${workspaceFolder} && export PATH=\"/usr/local/opt/ruby@3.2/bin:$PATH\" && bash scripts/check-language-prereqs.sh ruby && bash scripts/set-env.sh \"Ruby: Send Template to Audience\" --dir server api_key send_template_to_audience_audience_id send_template_to_audience_template_id && cd server/ruby && bundle config set path 'vendor/bundle' && bundle install --quiet && bundle exec ruby send-template-to-audience.rb"
     },
     {
       "name": "💎 Ruby: Send Template to Tenant",
@@ -209,7 +209,7 @@
       "name": "🐘 PHP: Send Template to Audience",
       "type": "node-terminal",
       "request": "launch",
-      "command": "cd ${workspaceFolder} && bash scripts/check-language-prereqs.sh php && bash scripts/set-env.sh \"PHP: Send Template to Audience\" --dir server api_key send_template_to_audience_audience_id send_template_to_user_id_template_id && cd server/php && composer install --quiet --no-interaction && php send-template-to-audience.php"
+      "command": "cd ${workspaceFolder} && bash scripts/check-language-prereqs.sh php && bash scripts/set-env.sh \"PHP: Send Template to Audience\" --dir server api_key send_template_to_audience_audience_id send_template_to_audience_template_id && cd server/php && composer install --quiet --no-interaction && php send-template-to-audience.php"
     },
     {
       "name": "🐘 PHP: Send Template to Tenant",
@@ -275,7 +275,7 @@
       "name": "🔷 Kotlin: Send Template to Audience",
       "type": "node-terminal",
       "request": "launch",
-      "command": "cd ${workspaceFolder} && bash scripts/check-language-prereqs.sh kotlin && bash scripts/set-env.sh \"Kotlin: Send Template to Audience\" --dir server api_key send_template_to_audience_audience_id send_template_to_user_id_template_id && cd server/kotlin && export JAVA_HOME=$(/usr/libexec/java_home 2>/dev/null || echo /usr/local/Cellar/openjdk/25.0.1/libexec/openjdk.jdk/Contents/Home) && export PATH=\"$JAVA_HOME/bin:$PATH\" && bash run.sh SendTemplateToAudienceKt"
+      "command": "cd ${workspaceFolder} && bash scripts/check-language-prereqs.sh kotlin && bash scripts/set-env.sh \"Kotlin: Send Template to Audience\" --dir server api_key send_template_to_audience_audience_id send_template_to_audience_template_id && cd server/kotlin && export JAVA_HOME=$(/usr/libexec/java_home 2>/dev/null || echo /usr/local/Cellar/openjdk/25.0.1/libexec/openjdk.jdk/Contents/Home) && export PATH=\"$JAVA_HOME/bin:$PATH\" && bash run.sh SendTemplateToAudienceKt"
     },
     {
       "name": "🔷 Kotlin: Send Template to Tenant",
@@ -341,13 +341,13 @@
       "name": "🐹 Go: Send Template to Audience",
       "type": "node-terminal",
       "request": "launch",
-      "command": "cd ${workspaceFolder} && bash scripts/check-language-prereqs.sh go && bash scripts/set-env.sh --dir server api_key send_template_to_audience_audience_id send_template_to_list_template_id && cd server/go && go get github.com/joho/godotenv github.com/trycourier/courier-go/v4 && go run send-template-to-audience.go"
+      "command": "cd ${workspaceFolder} && bash scripts/check-language-prereqs.sh go && bash scripts/set-env.sh --dir server api_key send_template_to_audience_audience_id send_template_to_audience_template_id && cd server/go && go get github.com/joho/godotenv github.com/trycourier/courier-go/v4 && go run send-template-to-audience.go"
     },
     {
       "name": "🐹 Go: Send Template to Tenant",
       "type": "node-terminal",
       "request": "launch",
-      "command": "cd ${workspaceFolder} && bash scripts/check-language-prereqs.sh go && bash scripts/set-env.sh --dir server api_key send_template_to_tenant_tenant_id send_template_to_list_template_id && cd server/go && go get github.com/joho/godotenv github.com/trycourier/courier-go/v4 && go run send-template-to-tenant.go"
+      "command": "cd ${workspaceFolder} && bash scripts/check-language-prereqs.sh go && bash scripts/set-env.sh --dir server api_key send_template_to_tenant_tenant_id send_template_to_tenant_id_template_id && cd server/go && go get github.com/joho/godotenv github.com/trycourier/courier-go/v4 && go run send-template-to-tenant.go"
     },
     {
       "name": "⚡ C#: Generate JWT",
@@ -407,7 +407,7 @@
       "name": "⚡ C#: Send Template to Audience",
       "type": "node-terminal",
       "request": "launch",
-      "command": "cd ${workspaceFolder} && bash scripts/check-language-prereqs.sh csharp && bash scripts/set-env.sh \"C#: Send Template to Audience\" --dir server api_key send_template_to_audience_audience_id send_template_to_user_id_template_id && bash server/csharp/init-sdk.sh && cd server/csharp/send-template-to-audience && export PATH=\"$HOME/.dotnet:$PATH\" && dotnet restore -v q && dotnet run"
+      "command": "cd ${workspaceFolder} && bash scripts/check-language-prereqs.sh csharp && bash scripts/set-env.sh \"C#: Send Template to Audience\" --dir server api_key send_template_to_audience_audience_id send_template_to_audience_template_id && bash server/csharp/init-sdk.sh && cd server/csharp/send-template-to-audience && export PATH=\"$HOME/.dotnet:$PATH\" && dotnet restore -v q && dotnet run"
     },
     {
       "name": "⚡ C#: Send Template to Tenant",
@@ -473,7 +473,7 @@
       "name": "☕ Java: Send Template to Audience",
       "type": "node-terminal",
       "request": "launch",
-      "command": "cd ${workspaceFolder} && bash scripts/check-language-prereqs.sh java && bash scripts/set-env.sh \"Java: Send Template to Audience\" --dir server api_key send_template_to_audience_audience_id send_template_to_user_id_template_id && cd server/java && bash run.sh SendTemplateToAudience"
+      "command": "cd ${workspaceFolder} && bash scripts/check-language-prereqs.sh java && bash scripts/set-env.sh \"Java: Send Template to Audience\" --dir server api_key send_template_to_audience_audience_id send_template_to_audience_template_id && cd server/java && bash run.sh SendTemplateToAudience"
     },
     {
       "name": "☕ Java: Send Template to Tenant",
@@ -539,13 +539,13 @@
       "name": "🟢 Node: Send Template to Audience",
       "type": "node-terminal",
       "request": "launch",
-      "command": "cd ${workspaceFolder} && bash scripts/check-language-prereqs.sh node && bash scripts/set-env.sh \"Node: Send Template to Audience\" --dir server api_key send_template_to_audience_audience_id send_template_to_list_template_id && cd server/node && npm install --silent && node --no-warnings send-template-to-audience.js"
+      "command": "cd ${workspaceFolder} && bash scripts/check-language-prereqs.sh node && bash scripts/set-env.sh \"Node: Send Template to Audience\" --dir server api_key send_template_to_audience_audience_id send_template_to_audience_template_id && cd server/node && npm install --silent && node --no-warnings send-template-to-audience.js"
     },
     {
       "name": "🟢 Node: Send Template to Tenant",
       "type": "node-terminal",
       "request": "launch",
-      "command": "cd ${workspaceFolder} && bash scripts/check-language-prereqs.sh node && bash scripts/set-env.sh \"Node: Send Template to Tenant\" --dir server api_key send_template_to_tenant_tenant_id send_template_to_list_template_id && cd server/node && npm install --silent && node --no-warnings send-template-to-tenant.js"
+      "command": "cd ${workspaceFolder} && bash scripts/check-language-prereqs.sh node && bash scripts/set-env.sh \"Node: Send Template to Tenant\" --dir server api_key send_template_to_tenant_tenant_id send_template_to_tenant_id_template_id && cd server/node && npm install --silent && node --no-warnings send-template-to-tenant.js"
     },
     {
       "name": "🐍 Python: Generate JWT",
@@ -605,7 +605,7 @@
       "name": "🐍 Python: Send Template to Audience",
       "type": "node-terminal",
       "request": "launch",
-      "command": "cd ${workspaceFolder} && bash scripts/check-language-prereqs.sh python && bash scripts/set-env.sh \"Python: Send Template to Audience\" --dir server api_key send_template_to_audience_audience_id send_template_to_user_id_template_id && cd server/python && ([ -d venv ] || python3 -m venv venv) && source venv/bin/activate && pip install -q -r requirements.txt && python send-template-to-audience.py"
+      "command": "cd ${workspaceFolder} && bash scripts/check-language-prereqs.sh python && bash scripts/set-env.sh \"Python: Send Template to Audience\" --dir server api_key send_template_to_audience_audience_id send_template_to_audience_template_id && cd server/python && ([ -d venv ] || python3 -m venv venv) && source venv/bin/activate && pip install -q -r requirements.txt && python send-template-to-audience.py"
     },
     {
       "name": "🐍 Python: Send Template to Tenant",
@@ -671,7 +671,7 @@
       "name": "🌐 Curl: Send Template to Audience",
       "type": "node-terminal",
       "request": "launch",
-      "command": "cd ${workspaceFolder} && bash scripts/check-language-prereqs.sh curl && bash scripts/set-env.sh \"Curl: Send Template to Audience\" --dir server api_key send_template_to_audience_audience_id send_template_to_user_id_template_id && bash server/curl/send-template-to-audience.sh"
+      "command": "cd ${workspaceFolder} && bash scripts/check-language-prereqs.sh curl && bash scripts/set-env.sh \"Curl: Send Template to Audience\" --dir server api_key send_template_to_audience_audience_id send_template_to_audience_template_id && bash server/curl/send-template-to-audience.sh"
     },
     {
       "name": "🌐 Curl: Send Template to Tenant",

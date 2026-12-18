@@ -12,7 +12,7 @@ Env.Load(envPath);
 
 var apiKey = Environment.GetEnvironmentVariable("COURIER_API_KEY");
 var audienceId = Environment.GetEnvironmentVariable("COURIER_SEND_TEMPLATE_TO_AUDIENCE_AUDIENCE_ID");
-var templateId = Environment.GetEnvironmentVariable("COURIER_SEND_TEMPLATE_TO_USER_ID_TEMPLATE_ID");
+var templateId = Environment.GetEnvironmentVariable("COURIER_SEND_TEMPLATE_TO_AUDIENCE_TEMPLATE_ID");
 
 var client = new CourierClient { ApiKey = apiKey! };
 

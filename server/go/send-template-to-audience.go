@@ -25,7 +25,7 @@ func main() {
 
 	apiKey := os.Getenv("COURIER_API_KEY")
 	audienceID := os.Getenv("COURIER_SEND_TEMPLATE_TO_AUDIENCE_AUDIENCE_ID")
-	templateID := os.Getenv("COURIER_SEND_TEMPLATE_TO_LIST_TEMPLATE_ID")
+	templateID := os.Getenv("COURIER_SEND_TEMPLATE_TO_AUDIENCE_TEMPLATE_ID")
 
 	client := courier.NewClient(
 		option.WithAPIKey(apiKey),

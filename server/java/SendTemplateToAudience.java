@@ -7,7 +7,7 @@ public class SendTemplateToAudience {
     public static void main(String[] args) {
         String apiKey = EnvLoader.getEnv("COURIER_API_KEY");
         String audienceId = EnvLoader.getEnv("COURIER_SEND_TEMPLATE_TO_AUDIENCE_AUDIENCE_ID");
-        String templateId = EnvLoader.getEnv("COURIER_SEND_TEMPLATE_TO_USER_ID_TEMPLATE_ID");
+        String templateId = EnvLoader.getEnv("COURIER_SEND_TEMPLATE_TO_AUDIENCE_TEMPLATE_ID");
 
         CourierClient client = CourierOkHttpClient.builder()
                 .apiKey(apiKey)

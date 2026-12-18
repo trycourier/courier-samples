@@ -18,7 +18,7 @@ curl -s --request POST \
     \"to\": {
       \"audience_id\": \"${COURIER_SEND_TEMPLATE_TO_AUDIENCE_AUDIENCE_ID}\"
     },
-    \"template\": \"${COURIER_SEND_TEMPLATE_TO_USER_ID_TEMPLATE_ID}\",
+    \"template\": \"${COURIER_SEND_TEMPLATE_TO_AUDIENCE_TEMPLATE_ID}\",
     \"data\": {
       \"name\": \"Your Name\"
     }
