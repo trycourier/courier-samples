@@ -21,7 +21,7 @@ jobs:
     name: Launch config and scripts
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Every path in .vscode/launch.json exists
         run: python3 scripts/check-launch-config.py
       - name: Shell scripts parse
@@ -33,7 +33,7 @@ jobs:
       run:
         working-directory: server/node
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -48,7 +48,7 @@ jobs:
       run:
         working-directory: server/python
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -62,7 +62,7 @@ jobs:
       run:
         working-directory: server/ruby
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: "3.4"
@@ -78,7 +78,7 @@ jobs:
       run:
         working-directory: server/php
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: composer install --no-interaction --no-progress
       - run: for f in *.php; do php -l "$f"; done
       - name: SDK loads
@@ -91,7 +91,7 @@ jobs:
       run:
         working-directory: server/go
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-go@v5
         with:
           go-version-file: server/go/go.mod
@@ -111,7 +111,7 @@ jobs:
       run:
         working-directory: web/react/${{ matrix.sample }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -127,7 +127,7 @@ jobs:
       run:
         working-directory: web/vanilla
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with:
           node-version: 22
