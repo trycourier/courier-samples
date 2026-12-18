@@ -129,23 +129,7 @@ All 11 C# samples are available (listed alphabetically). Each sample is in its o
 The C# samples require:
 - **`.NET SDK 10.0`** or later - For building and running C# applications
 - **`DotNetEnv`** - For loading environment variables from `.env` files
-- **Courier C# SDK** - Automatically initialized as a git submodule
-
-### Courier C# SDK Setup
-
-The Courier C# SDK is included as a git submodule and will be **automatically initialized** when you:
-- Run any C# sample from VS Code (via launch configurations)
-- Build or run any sample using `dotnet build` or `dotnet run`
-- The `Directory.Build.targets` file automatically runs the initialization script before build
-
-If you need to manually initialize the SDK:
-```bash
-# From the project root
-dotnet restore
-
-# Or use the convenience script
-bash server/csharp/init-sdk.sh
-```
+- **`trycourier`** - The Courier C# SDK, restored from NuGet by `dotnet restore`
 
 ## Implementation Notes
 
