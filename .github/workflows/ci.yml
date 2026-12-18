@@ -1,0 +1,146 @@
+name: CI
+
+# Runs on every change and weekly, so a broken install, a sample that no
+# longer builds against its SDK, or a launch configuration pointing at a
+# missing file shows up before a reader finds it. Nothing here needs a
+# Courier API key: samples are installed, compiled or syntax-checked,
+# never run against the API.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 14 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  repo:
+    name: Launch config and scripts
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Every path in .vscode/launch.json exists
+        run: python3 scripts/check-launch-config.py
+      - name: Shell scripts parse
+        run: for f in scripts/*.sh server/*/*.sh server/*/tests/*.sh; do bash -n "$f"; done
+
+  node:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: server/node
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: server/node/package-lock.json
+      - run: npm ci
+      - run: node tests/test_all.js
+
+  python:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: server/python
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m py_compile *.py
+      - run: python tests/test_all.py
+
+  ruby:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: server/ruby
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+          bundler-cache: true
+          working-directory: server/ruby
+      - run: for f in *.rb; do ruby -c "$f"; done
+      - name: SDK loads
+        run: bundle exec ruby -e "require 'dotenv'; require 'courier'"
+
+  php:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: server/php
+    steps:
+      - uses: actions/checkout@v4
+      - run: composer install --no-interaction --no-progress
+      - run: for f in *.php; do php -l "$f"; done
+      - name: SDK loads
+        run: |
+          php -r "require 'vendor/autoload.php'; new Courier\Client(apiKey: 'ci-placeholder');"
+
+  go:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: server/go
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: server/go/go.mod
+          cache-dependency-path: server/go/go.sum
+      - name: Build each sample
+        # Every sample is its own `package main`, so build them one at a time.
+        run: for f in [a-z]*.go; do go build -o /dev/null "$f"; done
+
+  web-react:
+    name: web/react/${{ matrix.sample }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        sample: [inbox, toast, popup-menu, designer]
+    defaults:
+      run:
+        working-directory: web/react/${{ matrix.sample }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/react/${{ matrix.sample }}/package-lock.json
+      - run: npm ci
+      - name: Typecheck and build
+        run: npm run build
+
+  web-vanilla:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web/vanilla
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Serve each sample and check the credentials are injected
+        run: |
+          for sample in inbox toast popup-menu; do
+            printf 'COURIER_USER_ID=ci_user\nCOURIER_JWT=ci.jwt\n' > "$sample/.env"
+            PORT=18080 node launch-sample.js "$sample" --no-open &
+            server=$!
+            for _ in $(seq 20); do curl -sf http://127.0.0.1:18080/ > page.html && break; sleep 0.5; done
+            env_status=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:18080/.env)
+            kill "$server"; wait "$server" || true
+            grep -q 'window.COURIER_JWT = "ci.jwt"' page.html
+            test "$env_status" = 403
+            rm "$sample/.env" page.html
+          done

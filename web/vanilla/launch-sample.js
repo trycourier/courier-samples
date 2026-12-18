@@ -6,8 +6,21 @@ const fs = require('fs');
 const path = require('path');
 const { execSync } = require('child_process');
 
-const BASE_PORT = 8000;
-const SAMPLE_DIR = process.argv[2] || process.cwd();
+// Usage: node launch-sample.js [sample-dir] [--no-open]
+//   sample-dir defaults to the current directory, so from a sample folder
+//   (e.g. web/vanilla/inbox) you can run: node ../launch-sample.js
+//   --no-open (or NO_OPEN=1) skips opening a browser window.
+const args = process.argv.slice(2);
+const NO_OPEN = args.includes('--no-open') || !!process.env.NO_OPEN;
+const BASE_PORT = Number(process.env.PORT) || 8000;
+const SAMPLE_DIR = fs.realpathSync(path.resolve(args.find((a) => !a.startsWith('--')) || process.cwd()));
+// Loopback only: the sample folder's .env can hold your API key.
+const HOST = '127.0.0.1';
+
+if (!fs.existsSync(path.join(SAMPLE_DIR, 'index.html'))) {
+  console.error(`No index.html in ${SAMPLE_DIR}. Pass a sample folder, e.g. node launch-sample.js inbox`);
+  process.exit(1);
+}
 
 // Read .env file if it exists
 function loadEnv() {
@@ -34,16 +47,49 @@ const env = loadEnv();
 const userId = env.COURIER_USER_ID || env.VITE_COURIER_USER_ID || '';
 const jwt = env.COURIER_JWT || env.VITE_COURIER_JWT || '';
 
+// A JSON string that is also safe inside a <script> tag.
+function scriptString(value) {
+  return JSON.stringify(value).replace(/</g, '\\u003c');
+}
+
+function isInside(filePath) {
+  return filePath === SAMPLE_DIR || filePath.startsWith(SAMPLE_DIR + path.sep);
+}
+
 const server = http.createServer((req, res) => {
-  let filePath = path.join(SAMPLE_DIR, req.url === '/' ? 'index.html' : req.url);
-  
-  // Security: ensure file is within sample directory
-  if (!filePath.startsWith(SAMPLE_DIR)) {
+  // Only answer requests addressed to this machine (blocks DNS rebinding).
+  const hostname = (req.headers.host || '').replace(/:\d+$/, '');
+  if (!['localhost', '127.0.0.1'].includes(hostname)) {
     res.writeHead(403);
     res.end('Forbidden');
     return;
   }
-  
+
+  let urlPath;
+  try {
+    urlPath = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
+  } catch {
+    res.writeHead(400);
+    res.end('Bad Request');
+    return;
+  }
+
+  // Never serve dotfiles such as .env.
+  if (urlPath.split(/[\\/]/).some((part) => part.startsWith('.'))) {
+    res.writeHead(403);
+    res.end('Forbidden');
+    return;
+  }
+
+  let filePath = path.join(SAMPLE_DIR, urlPath === '/' ? 'index.html' : urlPath);
+
+  // Stay inside the sample folder, after following symlinks.
+  if (!isInside(filePath) || (fs.existsSync(filePath) && !isInside(fs.realpathSync(filePath)))) {
+    res.writeHead(403);
+    res.end('Forbidden');
+    return;
+  }
+
   // Default to index.html if file doesn't exist
   if (!fs.existsSync(filePath) || !fs.statSync(filePath).isFile()) {
     filePath = path.join(SAMPLE_DIR, 'index.html');
@@ -61,11 +107,11 @@ const server = http.createServer((req, res) => {
       // Inject script tag before closing </body> tag
       const injectionScript = `
     <script>
-      window.COURIER_USER_ID = ${JSON.stringify(userId)};
-      window.COURIER_JWT = ${JSON.stringify(jwt)};
+      window.COURIER_USER_ID = ${scriptString(userId)};
+      window.COURIER_JWT = ${scriptString(jwt)};
     </script>
 `;
-      content = content.replace('</body>', injectionScript + '</body>');
+      content = content.replace('</body>', () => injectionScript + '</body>');
     }
     
     // Set appropriate content type
@@ -85,7 +131,7 @@ const server = http.createServer((req, res) => {
 function findAvailablePort(startPort, callback) {
   const server = http.createServer();
   
-  server.listen(startPort, () => {
+  server.listen(startPort, HOST, () => {
     const port = server.address().port;
     server.close(() => {
       callback(null, port);
@@ -116,7 +162,7 @@ findAvailablePort(BASE_PORT, (err, port) => {
     process.exit(1);
   });
   
-  server.listen(port, () => {
+  server.listen(port, HOST, () => {
     console.log(`\n🚀 Server running at http://localhost:${port}`);
     console.log(`📁 Serving: ${SAMPLE_DIR}`);
     if (userId && jwt) {
@@ -126,6 +172,7 @@ findAvailablePort(BASE_PORT, (err, port) => {
     }
     console.log(`\nPress Ctrl+C to stop\n`);
     
+    if (NO_OPEN) return;
     try {
       const platform = process.platform;
       if (platform === 'darwin') {

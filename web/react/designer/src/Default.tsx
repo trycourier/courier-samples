@@ -25,6 +25,10 @@ export default function App() {
     initialize();
   }, []);
 
+  if (!import.meta.env.VITE_COURIER_JWT) {
+    return <p>Missing VITE_COURIER_JWT. Add it to this sample's .env file and restart the dev server.</p>;
+  }
+
   if (!jwt) {
     return null;
   }

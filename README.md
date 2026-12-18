@@ -11,6 +11,8 @@ The easiest way to run any sample is using VS Code's **Launch Configuration** fe
 3. Click the play button ▶️ or press F5
 4. Follow any prompts to enter your Courier API credentials
 
+The launch configurations prompt for credentials with [gum](https://github.com/charmbracelet/gum). If gum is missing, the first launch installs it with Homebrew (`brew install gum`). Without Homebrew, install gum yourself first, for example with `go install github.com/charmbracelet/gum@latest` or a package from the [gum install guide](https://github.com/charmbracelet/gum#installation). To skip the launcher entirely, create the `.env` file by hand (see [Environment Variables Setup](#environment-variables-setup)) and run the sample from its directory.
+
 ### Demo
 
 ![Demo: Starting a sample app using the VS Code Launch Configuration](assets/launcher-video.gif)
@@ -31,23 +33,29 @@ This script will verify:
 - ✅ Required tools (Ruby, Python, Node.js, etc.)
 - ⚠️ Optional tools (Go, PHP, Kotlin, C#)
 - 🔧 Configuration (JAVA_HOME for Java/Kotlin)
+- 🧰 gum, used by the VS Code launch configurations
 
 ### Language-Specific Requirements
 
 Each language has its own requirements. See the README in each language directory for details:
 
-- **[Ruby](./server/ruby/README.md)** - Ruby 2.6+, Bundler
-- **[Python](./server/python/README.md)** - Python 3.7+, pip
-- **[Node.js](./server/node/README.md)** - Node.js 14.0+, npm
+- **[Ruby](./server/ruby/README.md)** - Ruby 3.2+, Bundler
+- **[Python](./server/python/README.md)** - Python 3.9+, pip
+- **[Node.js](./server/node/README.md)** - Node.js 20+, npm
 - **[Java](./server/java/README.md)** - Java 11+, Maven
 - **[Kotlin](./server/kotlin/README.md)** - Kotlin, Java 11+ (JAVA_HOME must be set)
 - **[C#](./server/csharp/README.md)** - .NET SDK 10.0+
-- **[Go](./server/go/README.md)** - Go 1.18+
-- **[PHP](./server/php/README.md)** - PHP 7.4+, Composer
+- **[Go](./server/go/README.md)** - Go 1.22+
+- **[PHP](./server/php/README.md)** - PHP 8.1+, Composer
 
 ## Environment Variables Setup
 
-Most samples require environment variables to be configured. You have two options:
+Most samples require environment variables to be configured. Where the `.env` file lives depends on the sample:
+
+- **Server samples** (cURL, Node.js, Python, Java, Kotlin, Go, C#, PHP, Ruby) all read one shared file: `server/.env`.
+- **Web samples** each read their own file, e.g. `web/react/inbox/.env` or `web/vanilla/inbox/.env`.
+
+You have two options:
 
 **Option A: Using the interactive script (Recommended)**
 
@@ -55,21 +63,22 @@ The launch configurations will automatically prompt you for required variables u
 
 ```bash
 # From the project root, specify the directory and variables you need
-bash scripts/set-env.sh --dir server/curl api_key generate_jwt_user_id
+bash scripts/set-env.sh --dir server api_key generate_jwt_user_id
 ```
 
 The script will prompt you for each variable interactively. If `.env.example` exists in the target directory, it will be used as a starting point.
 
 **Option B: Copy from .env.example and edit manually**
 
-1. Navigate to the sample directory (e.g., `server/curl/` or `server/python/`)
-2. Copy the example file:
-   ```bash
-   cp .env.example .env
-   ```
-3. Edit `.env` with your actual Courier API credentials and values
+For the server samples, from the project root:
 
-**Note:** The `.env` file is gitignored and should never be committed to version control. Each sample directory may have its own `.env` file, or they may share one (e.g., `server/curl/.env` is shared by both curl and Python scripts).
+```bash
+cp server/.env.example server/.env
+```
+
+Then edit `server/.env` with your actual Courier API credentials and values.
+
+**Note:** `.env` files are gitignored and should never be committed to version control.
 
 ## Sample Applications
 

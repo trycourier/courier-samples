@@ -4,7 +4,7 @@ Ruby examples for interacting with the Courier API.
 
 ## Prerequisites
 
-- Ruby 3.2.0 or higher (required for Courier SDK v4)
+- Ruby 3.2.0 or higher (required by the `trycourier` gem)
 - Bundler gem (usually comes with Ruby)
 
 **Note:** If you installed Ruby 3.2+ via Homebrew, make sure it's in your PATH:
@@ -48,4 +48,4 @@ Add this to your `~/.zshrc` or `~/.bash_profile` to make it permanent.
 - `unsubscribe-user-from-list.rb` - Unsubscribe users from lists
 - `upsert-user.rb` - Create or update user profiles with optional fields
 
-**Note:** All samples now use Courier SDK v4, which requires Ruby 3.2.0 or higher.
+**Note:** All samples use the `trycourier` gem, which requires Ruby 3.2.0 or higher.

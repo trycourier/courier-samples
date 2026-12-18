@@ -4,17 +4,17 @@ Python code samples demonstrating how to integrate with Courier's notification p
 
 ## Prerequisites
 
-- **Python 3.7 or higher** - Required to run Python samples
+- **Python 3.9 or higher** - Required to run Python samples
 - **pip** - Python package manager (usually included with Python)
 
 ### Verify Prerequisites
 
-Check if Python 3.7+ is installed:
+Check if Python 3.9+ is installed:
 ```bash
 python3 --version
 ```
 
-If the command is not found or shows a version below 3.7, install Python 3.7 or higher:
+If the command is not found or shows a version below 3.9, install Python 3.9 or higher:
 - **macOS (Homebrew):** `brew install python3`
 - **Linux (apt):** `sudo apt-get install python3`
 - **Windows:** Download from [python.org](https://www.python.org/downloads/)

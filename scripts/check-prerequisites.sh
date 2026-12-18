@@ -2,7 +2,7 @@
 # Check prerequisites for running Courier examples
 # This script verifies that required tools and dependencies are installed
 
-set -e
+# No `set -e`: a missing tool is counted and reported, not fatal.
 
 # Colors for output
 GREEN='\033[0;32m'
@@ -30,7 +30,7 @@ check_command() {
         if [ -n "$3" ]; then
             echo -e "  ${YELLOW}  $3${NC}"
         fi
-        ((ERRORS++))
+        ERRORS=$((ERRORS + 1))
         return 1
     fi
 }
@@ -49,7 +49,7 @@ check_optional() {
         if [ -n "$3" ]; then
             echo -e "  ${YELLOW}  $3${NC}"
         fi
-        ((WARNINGS++))
+        WARNINGS=$((WARNINGS + 1))
         return 1
     fi
 }
@@ -62,9 +62,9 @@ if check_command "ruby" "--version" "Install Ruby: https://www.ruby-lang.org/en/
     RUBY_VERSION=$(ruby --version | cut -d' ' -f2)
     MAJOR=$(echo $RUBY_VERSION | cut -d'.' -f1)
     MINOR=$(echo $RUBY_VERSION | cut -d'.' -f2)
-    if [ "$MAJOR" -lt 2 ] || ([ "$MAJOR" -eq 2 ] && [ "$MINOR" -lt 6 ]); then
-        echo -e "  ${RED}  ⚠ Ruby 2.6+ required, found $RUBY_VERSION${NC}"
-        ((ERRORS++))
+    if [ "$MAJOR" -lt 3 ] || ([ "$MAJOR" -eq 3 ] && [ "$MINOR" -lt 2 ]); then
+        echo -e "  ${RED}  ⚠ Ruby 3.2+ required, found $RUBY_VERSION${NC}"
+        ERRORS=$((ERRORS + 1))
     fi
 fi
 check_command "bundle" "--version" "Install bundler: gem install bundler"
@@ -96,7 +96,7 @@ if check_command "java" "-version" "Install Java: https://www.java.com/download/
         echo -e "  ${YELLOW}⚠ JAVA_HOME is not set${NC}"
         echo -e "  ${YELLOW}  On macOS, run: export JAVA_HOME=\$(/usr/libexec/java_home)${NC}"
         echo -e "  ${YELLOW}  Add to ~/.bashrc or ~/.zshrc to make permanent${NC}"
-        ((WARNINGS++))
+        WARNINGS=$((WARNINGS + 1))
     else
         echo -e "  ${GREEN}✓ JAVA_HOME is set: $JAVA_HOME${NC}"
     fi
@@ -111,15 +111,21 @@ echo -e "\nC# / .NET:"
 if check_optional "dotnet" "--version" "Install .NET SDK: https://dotnet.microsoft.com/download"; then
     DOTNET_VERSION=$(dotnet --version)
     MAJOR=$(echo $DOTNET_VERSION | cut -d'.' -f1)
-    if [ "$MAJOR" -lt 6 ]; then
-        echo -e "  ${YELLOW}  ⚠ .NET SDK 6.0+ recommended, found $DOTNET_VERSION${NC}"
-        ((WARNINGS++))
+    if [ "$MAJOR" -lt 10 ]; then
+        echo -e "  ${YELLOW}  ⚠ .NET SDK 10.0+ required, found $DOTNET_VERSION${NC}"
+        WARNINGS=$((WARNINGS + 1))
     fi
 fi
 
 # Curl (usually pre-installed)
 echo -e "\nCurl:"
 check_command "curl" "--version" "Install curl: https://curl.se/download.html"
+
+echo -e "\n${BLUE}=== Launcher ===${NC}\n"
+
+# gum draws the prompts in scripts/set-env.sh, which every VS Code launch configuration runs
+echo "gum:"
+check_optional "gum" "--version" "Needed by the VS Code launch configurations. Install: brew install gum, or go install github.com/charmbracelet/gum@latest, or see https://github.com/charmbracelet/gum#installation"
 
 echo -e "\n${BLUE}=== Summary ===${NC}\n"
 

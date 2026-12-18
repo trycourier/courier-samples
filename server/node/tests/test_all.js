@@ -11,27 +11,27 @@ import { readdir, readFile } from 'fs/promises';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { createRequire } from 'module';
+import { execFileSync } from 'child_process';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 const require = createRequire(import.meta.url);
 
 // Colors for output
-const GREEN = '\033[92m';
-const RED = '\033[91m';
-const YELLOW = '\033[93m';
-const BLUE = '\033[94m';
-const RESET = '\033[0m';
+const GREEN = '\x1b[92m';
+const RED = '\x1b[91m';
+const YELLOW = '\x1b[93m';
+const BLUE = '\x1b[94m';
+const RESET = '\x1b[0m';
 
 async function checkSyntax(filePath) {
     try {
-        // Try to require/import the file to check syntax
-        // Note: We can't easily check ES module syntax without executing
-        // So we'll just check if file is readable
-        await readFile(filePath, 'utf-8');
-        return { ok: true, message: '✓ Syntax valid (file readable)' };
+        // `node --check` parses the module without running it
+        execFileSync(process.execPath, ['--check', filePath], { stdio: 'pipe' });
+        return { ok: true, message: '✓ Syntax valid' };
     } catch (error) {
-        return { ok: false, message: `✗ Error reading file: ${error.message}` };
+        const detail = (error.stderr || '').toString().trim().split('\n').slice(0, 5).join(' ');
+        return { ok: false, message: `✗ Syntax error: ${detail || error.message}` };
     }
 }
 

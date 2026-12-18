@@ -4,17 +4,17 @@ Node.js code samples demonstrating how to integrate with Courier's notification 
 
 ## Prerequisites
 
-- **Node.js 14.0 or higher** - Required to run Node.js samples
+- **Node.js 20 or higher** - Required to run Node.js samples
 - **npm** - Node package manager (usually included with Node.js)
 
 ### Verify Prerequisites
 
-Check if Node.js 14.0+ is installed:
+Check if Node.js 20+ is installed:
 ```bash
 node --version
 ```
 
-If the command is not found or shows a version below 14.0, install Node.js 14.0 or higher:
+If the command is not found or shows a version below 20, install Node.js 20 or higher:
 - **macOS (Homebrew):** `brew install node`
 - **Linux:** Use [nvm](https://github.com/nvm-sh/nvm) or download from [nodejs.org](https://nodejs.org/)
 - **Windows:** Download from [nodejs.org](https://nodejs.org/)
