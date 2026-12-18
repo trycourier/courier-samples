@@ -111,8 +111,8 @@ echo -e "\nC# / .NET:"
 if check_optional "dotnet" "--version" "Install .NET SDK: https://dotnet.microsoft.com/download"; then
     DOTNET_VERSION=$(dotnet --version)
     MAJOR=$(echo $DOTNET_VERSION | cut -d'.' -f1)
-    if [ "$MAJOR" -lt 6 ]; then
-        echo -e "  ${YELLOW}  ⚠ .NET SDK 6.0+ recommended, found $DOTNET_VERSION${NC}"
+    if [ "$MAJOR" -lt 10 ]; then
+        echo -e "  ${YELLOW}  ⚠ .NET SDK 10.0+ required, found $DOTNET_VERSION${NC}"
         WARNINGS=$((WARNINGS + 1))
     fi
 fi
