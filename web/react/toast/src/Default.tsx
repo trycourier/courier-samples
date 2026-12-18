@@ -41,6 +41,10 @@ export default function App() {
     signIn();
   }, []);
 
+  if (!import.meta.env.VITE_COURIER_USER_ID || !import.meta.env.VITE_COURIER_JWT) {
+    return <p>Missing VITE_COURIER_USER_ID or VITE_COURIER_JWT. Add them to this sample's .env file and restart the dev server.</p>;
+  }
+
   return (
     <CourierToast autoDismiss={true} />
   );

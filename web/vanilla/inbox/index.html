@@ -54,6 +54,9 @@
         const userId = window.COURIER_USER_ID || '';
 
         if (!jwt || !userId) {
+          const message = document.createElement('p');
+          message.textContent = "Missing COURIER_USER_ID or COURIER_JWT. Add them to this sample's .env file and restart the server.";
+          document.body.prepend(message);
           return;
         }
 
