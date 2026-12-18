@@ -2,7 +2,7 @@ GEM
   remote: https://rubygems.org/
   specs:
     connection_pool (3.0.3)
-    dotenv (2.8.1)
+    dotenv (3.2.0)
     trycourier (7.6.2)
       connection_pool
 
@@ -12,7 +12,7 @@ PLATFORMS
   x86_64-linux
 
 DEPENDENCIES
-  dotenv (~> 2.8)
+  dotenv (~> 3.2)
   trycourier (~> 7.6)
 
 BUNDLED WITH
