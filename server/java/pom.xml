@@ -38,7 +38,7 @@
         <dependency>
             <groupId>com.courier</groupId>
             <artifactId>courier-java</artifactId>
-            <version>6.2.0</version>
+            <version>7.4.2</version>
         </dependency>
     </dependencies>
 
