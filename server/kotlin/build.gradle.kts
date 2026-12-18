@@ -36,7 +36,7 @@ dependencies {
     implementation("org.jetbrains.kotlin:kotlin-stdlib")
     
     // Jackson for JSON processing
-    implementation("com.fasterxml.jackson.core:jackson-databind:2.15.2")
+    implementation("com.fasterxml.jackson.core:jackson-databind:2.23.1")
     
     // Courier Java SDK
     implementation("com.courier:courier-java:6.2.0")
