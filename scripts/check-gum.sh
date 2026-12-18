@@ -13,10 +13,13 @@ fi
 
 echo "gum is not installed. Installing..."
 
-# Check if Homebrew is installed
+# Without Homebrew, explain the other ways to get gum instead of failing silently
 if ! command -v brew &> /dev/null; then
-    echo "Error: Homebrew is not installed. Please install Homebrew first:"
-    echo "  /bin/bash -c \"\$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)\""
+    echo "Error: gum is required by the launch configurations, and Homebrew is not available to install it." >&2
+    echo "Install gum one of these ways, then run the launch configuration again:" >&2
+    echo "  go install github.com/charmbracelet/gum@latest   (needs Go; puts gum in \$(go env GOPATH)/bin)" >&2
+    echo "  Linux and Windows packages: https://github.com/charmbracelet/gum#installation" >&2
+    echo "  Homebrew: https://brew.sh, then: brew install gum" >&2
     exit 1
 fi
 

@@ -11,6 +11,8 @@ The easiest way to run any sample is using VS Code's **Launch Configuration** fe
 3. Click the play button ▶️ or press F5
 4. Follow any prompts to enter your Courier API credentials
 
+The launch configurations prompt for credentials with [gum](https://github.com/charmbracelet/gum). If gum is missing, the first launch installs it with Homebrew (`brew install gum`). Without Homebrew, install gum yourself first, for example with `go install github.com/charmbracelet/gum@latest` or a package from the [gum install guide](https://github.com/charmbracelet/gum#installation). To skip the launcher entirely, create the `.env` file by hand (see [Environment Variables Setup](#environment-variables-setup)) and run the sample from its directory.
+
 ### Demo
 
 ![Demo: Starting a sample app using the VS Code Launch Configuration](assets/launcher-video.gif)
@@ -31,6 +33,7 @@ This script will verify:
 - ✅ Required tools (Ruby, Python, Node.js, etc.)
 - ⚠️ Optional tools (Go, PHP, Kotlin, C#)
 - 🔧 Configuration (JAVA_HOME for Java/Kotlin)
+- 🧰 gum, used by the VS Code launch configurations
 
 ### Language-Specific Requirements
 
