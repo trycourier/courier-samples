@@ -1,12 +1,9 @@
 GEM
   remote: https://rubygems.org/
   specs:
-    base64 (0.3.0)
-    cgi (0.5.2)
-    connection_pool (3.0.2)
+    connection_pool (3.0.3)
     dotenv (2.8.1)
-    trycourier (6.2.0)
-      cgi
+    trycourier (7.6.2)
       connection_pool
 
 PLATFORMS
@@ -15,9 +12,8 @@ PLATFORMS
   x86_64-linux
 
 DEPENDENCIES
-  base64
   dotenv (~> 2.8)
-  trycourier (~> 6.0)
+  trycourier (~> 7.6)
 
 BUNDLED WITH
    2.4.10
