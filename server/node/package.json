@@ -7,8 +7,8 @@
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "dependencies": {
-    "@trycourier/courier": "^10.6.2",
-    "dotenv": "^16.0.0"
+    "@trycourier/courier": "^10.6.5",
+    "dotenv": "^18.0.10"
   },
   "engines": {
     "node": ">=20.11.0"
