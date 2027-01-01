@@ -3,7 +3,7 @@ GEM
   specs:
     connection_pool (3.0.3)
     dotenv (2.8.1)
-    trycourier (7.6.2)
+    trycourier (7.6.6)
       connection_pool
 
 PLATFORMS
